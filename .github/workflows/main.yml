@@ -13,11 +13,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - name: Find project
+      - name: Unpack project
         id: p
         run: |
-          f=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          z=$(find . -maxdepth 2 -name '*.zip' -not -path './.git/*' | head -1)
+          if [ -n "$z" ]; then
+            mkdir -p /tmp/proj && unzip -q -o "$z" -d /tmp/proj
+            f=$(find /tmp/proj -name settings.gradle | head -1)
+          else
+            f=$(find . -name settings.gradle -not -path './.git/*' | head -1)
+          fi
           echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+          echo "project dir: $(dirname "$f")"
+          ls "$(dirname "$f")" "$(dirname "$f")/app/src/main/java/com/moonbn/sandbox" || true
       - name: Core self-test (pure Java)
         working-directory: ${{ steps.p.outputs.dir }}
         run: |
