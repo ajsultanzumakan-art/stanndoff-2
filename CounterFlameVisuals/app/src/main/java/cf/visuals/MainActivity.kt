@@ -50,11 +50,7 @@ class MainActivity : Activity() {
             root.addView(Button(this).apply {
                 text = "Запустить плавающее меню"
                 setOnClickListener {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        startForegroundService(Intent(this@MainActivity, OverlayService::class.java))
-                    } else {
-                        startService(Intent(this@MainActivity, OverlayService::class.java))
-                    }
+                    startService(Intent(this@MainActivity, OverlayService::class.java))
                 }
             })
             root.addView(Button(this).apply {
